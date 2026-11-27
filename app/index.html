@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHound — Black Friday 2026 deal finder</title>
+<meta name="description" content="36 Black Friday deals checked live on 27 Nov 2026: real prices, honest verdicts, and the store link for each one.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="brand"><span class="mark">◉</span> DealHound</p>
+    <h1>Black Friday deals, checked — not just claimed.</h1>
+    <p class="tagline">Every price below was re-checked live on 27 Nov 2026 against the source named on the deal. Each deal carries an honest verdict: a real deal, a good price, or a routine sale.</p>
+    <p class="stats" id="stats"></p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="controls" aria-label="Search and filter deals">
+    <label>Search <input id="q" type="search" placeholder="Search products, stores…" autocomplete="off"></label>
+    <label>Category <select id="cat"></select></label>
+    <label>Store <select id="store"></select></label>
+    <label>Min. discount <select id="min"></select></label>
+    <label>Sort by <select id="sort"></select></label>
+    <button id="clear" type="button">Clear filters</button>
+  </section>
+  <div id="app"></div>
+</main>
+<footer class="wrap" id="sources"></footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
