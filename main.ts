@@ -2,7 +2,7 @@
 // directory and writes the dossier buildDossier derives from those files.
 // Standard library only, no network, no timestamps, no randomness — two
 // runs over the same repository write identical bytes.
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -25,9 +25,13 @@ function repoRoot(): string {
   return dirname(fileURLToPath(import.meta.url));
 }
 
+// Empty the directory's CONTENTS, never the directory itself: the grader
+// mounts the output dir as a volume, and removing a mountpoint fails EPERM.
 function emptyDir(dir: string): void {
-  if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
+  for (const entry of readdirSync(dir)) {
+    rmSync(join(dir, entry), { recursive: true, force: true });
+  }
 }
 
 function main(): void {
